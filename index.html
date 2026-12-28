@@ -268,7 +268,7 @@
     </div>
 
     <div class="seal-wrapper text-center px-4">
-      <p class="font-serif italic text-gold-light text-base md:text-lg tracking-[0.22em] uppercase mb-5">
+      <p class="font-serif italic font-semibold text-[#5B1926] text-base md:text-lg tracking-[0.22em] uppercase mb-5">
         You Are Cordially Invited
       </p>
       <button id="open-invite-btn" class="wax-seal w-32 h-32 md:w-36 md:h-36 rounded-full mx-auto flex flex-col items-center justify-center text-navy cursor-pointer focus:outline-none">
@@ -347,22 +347,30 @@
           Together with our families, we joyfully invite you to grace the auspicious wedding celebrations of our beloved son.
         </p>
 
-        <!-- Date & Location Pill -->
-        <div class="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 px-6 py-4 rounded-2xl royal-card mb-10">
-          <div class="flex items-center gap-2.5 text-sm md:text-base text-[#5B1926] font-semibold">
-            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-            <span id="hero-date">February 12, 2027</span>
+        <!-- Scratch-to-Reveal Date & Location Pill -->
+        <div class="relative inline-block mb-10 rounded-2xl overflow-hidden shadow-lg border border-gold/50 select-none">
+          <div class="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 px-7 py-5 royal-card">
+            <div class="flex items-center gap-2.5 text-sm md:text-base text-[#5B1926] font-semibold">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span id="hero-date">February 12, 2027</span>
+            </div>
+            <span class="hidden sm:inline text-gold/50">|</span>
+            <div class="flex items-center gap-2.5 text-sm md:text-base text-[#3B2820]">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span id="hero-venue">Radhakrishna Lawns And Resort</span>
+            </div>
           </div>
-          <span class="hidden sm:inline text-gold/50">|</span>
-          <div class="flex items-center gap-2.5 text-sm md:text-base text-[#3B2820]">
-            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <span id="hero-venue">Radhakrishna Lawns And Resort</span>
-          </div>
+          <!-- Scratch Foil Canvas Overlay -->
+          <canvas
+            id="scratch-canvas"
+            aria-label="Scratch to reveal date and venue"
+            class="absolute inset-0 w-full h-full cursor-pointer touch-none transition-opacity duration-700"
+          ></canvas>
         </div>
 
         <!-- 4. LIVE COUNTDOWN TIMER -->
@@ -410,19 +418,19 @@
             Mr. Bhanudas Rothe and Mrs. Nalini Rothe
           </p>
 
-          <!-- Bride's Family & Groom's Family Cards -->
+          <!-- Groom's Family (Left) & Bride's Family (Right) Cards -->
           <div class="grid sm:grid-cols-2 gap-6 mb-8">
-            <div class="rounded-2xl border border-gold/40 bg-[#FDFBF7]/90 p-6 text-center shadow-sm">
-              <p class="text-[11px] tracking-[0.22em] uppercase text-[#8B6508] mb-2">Bride's Family</p>
-              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Kiran</h3>
-              <p class="text-xs text-[#3B2820]/70 mb-1">Daughter of</p>
-              <p class="font-serif text-lg sm:text-xl text-[#8B6508]">Mrs. Vidya &amp; Late Mr. Ulhas Khileshwar Patil</p>
-            </div>
             <div class="rounded-2xl border border-gold/40 bg-[#FDFBF7]/90 p-6 text-center shadow-sm">
               <p class="text-[11px] tracking-[0.22em] uppercase text-[#8B6508] mb-2">Groom's Family</p>
               <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Sagar</h3>
               <p class="text-xs text-[#3B2820]/70 mb-1">Son of</p>
               <p class="font-serif text-lg sm:text-xl text-[#8B6508]">Mrs. Kirti &amp; Mr. Anant Bhanudas Rothe</p>
+            </div>
+            <div class="rounded-2xl border border-gold/40 bg-[#FDFBF7]/90 p-6 text-center shadow-sm">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-[#8B6508] mb-2">Bride's Family</p>
+              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Kiran</h3>
+              <p class="text-xs text-[#3B2820]/70 mb-1">Daughter of</p>
+              <p class="font-serif text-lg sm:text-xl text-[#8B6508]">Mrs. Vidya &amp; Late Mr. Ulhas Khileshwar Patil</p>
             </div>
           </div>
 
@@ -522,9 +530,9 @@
                   स्वागत समारंभ
                 </span>
               </div>
-              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Reception (Varmala)</h3>
+              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Varmala</h3>
               <div class="space-y-1.5 text-sm text-[#3B2820]">
-                <p>Friday, February 12, 2027 &bull; 6:30 PM</p>
+                <p>Friday, February 12, 2027 &bull; 6:15 PM</p>
               </div>
             </div>
             <img
@@ -952,10 +960,97 @@
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    // ---------- SCRATCH TO REVEAL DATE & VENUE ----------
+    function initScratchCard() {
+      const canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let isDrawing = false;
+      let isRevealed = false;
+
+      function setupCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Rich Gold Foil Coating
+        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, '#C59B27');
+        grad.addColorStop(0.5, '#F1D77A');
+        grad.addColorStop(1, '#A6831E');
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+
+        // Subtle shimmer dots
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        for (let i = 0; i < 40; i++) {
+          ctx.beginPath();
+          ctx.arc(Math.random() * rect.width, Math.random() * rect.height, 1.2 + Math.random() * 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Prompt Label
+        ctx.fillStyle = '#5B1926';
+        ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✦  SCRATCH TO REVEAL DATE & VENUE  ✦', rect.width / 2, rect.height / 2);
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function checkReveal() {
+        if (isRevealed) return;
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparent = 0;
+        const total = pixels.length / 4;
+        for (let i = 3; i < pixels.length; i += 16) {
+          if (pixels[i] < 128) transparent++;
+        }
+        if (transparent / (total / 4) > 0.42) {
+          isRevealed = true;
+          canvas.style.opacity = '0';
+          canvas.style.pointerEvents = 'none';
+        }
+      }
+
+      function scratch(e) {
+        if (!isDrawing || isRevealed) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 24, 0, Math.PI * 2);
+        ctx.fill();
+        checkReveal();
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+      window.addEventListener('touchend', () => { isDrawing = false; });
+
+      setupCanvas();
+      window.addEventListener('resize', () => { if (!isRevealed) setupCanvas(); });
+    }
+
     // ---------- INIT ----------
     applyInviteData();
     updateCountdown();
     setInterval(updateCountdown, 1000);
+    initScratchCard();
   </script>
 </body>
 </html>
