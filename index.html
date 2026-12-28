@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Royal Union | Sagar & Kiran</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B132B',
+              light: '#142042',
+              deep: '#070C1D',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F1D77A',
+              dark: '#A6831E',
+              muted: 'rgba(212, 175, 55, 0.25)',
+            },
+            ivory: '#FDFBF7',
+            emerald: {
+              royal: '#0F4C3A',
+              soft: '#187056',
+            },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            couple: ['"Great Vibes"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --cream: #FDFBF7;
+      --cream-warm: #F5EFE2;
+      --gold: #B88A1E;
+      --gold-light: #D4AF37;
+      --maroon: #5B1926;
+      --ink: #3B2820;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Fresh Cream Background Pattern */
+    .royal-pattern {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(91, 25, 38, 0.06) 0%, transparent 50%),
+        radial-gradient(rgba(184, 138, 30, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px;
+    }
+
+    /* Rich Antique Gold Foil Text Gradient for Light Background */
+    .text-gold-foil {
+      background: linear-gradient(135deg, #8B6508 0%, #C59B27 35%, #9E7312 55%, #D4AF37 75%, #7A5606 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Fresh Cream Card */
+    .royal-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(247, 240, 226, 0.88));
+      border: 1px solid rgba(184, 138, 30, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(91, 25, 38, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .royal-card:hover {
+      border-color: rgba(184, 138, 30, 0.65);
+    }
+
+    /* Entrance Curtain Panels */
+    #entrance-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    .curtain-panel {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(160deg, #FDFBF7 0%, #F3EBD8 55%, #FDFBF7 100%);
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .curtain-left {
+      border-right: 1px solid rgba(184, 138, 30, 0.35);
+    }
+
+    .curtain-right {
+      border-left: 1px solid rgba(184, 138, 30, 0.35);
+    }
+
+    #entrance-overlay.opened .curtain-left {
+      transform: translateX(-100%);
+    }
+
+    #entrance-overlay.opened .curtain-right {
+      transform: translateX(100%);
+    }
+
+    #entrance-overlay.opened .seal-wrapper {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.25);
+      pointer-events: none;
+    }
+
+    #entrance-overlay.hidden-final {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Monogram Wax Seal */
+    .seal-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      transition: all 0.7s ease;
+    }
+
+    .wax-seal {
+      background: radial-gradient(circle at 30% 30%, #F4E096, #D4AF37 52%, #8A6914 100%);
+      box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.16), 0 0 40px rgba(212, 175, 55, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.55);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 12px rgba(212, 175, 55, 0.22), 0 0 55px rgba(212, 175, 55, 0.7), inset 0 2px 8px rgba(255, 255, 255, 0.75);
+    }
+
+    /* Floating Pink Petals */
+    .petal {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 30;
+      border-radius: 65% 35% 70% 30% / 50% 60% 40% 50%;
+      background: linear-gradient(135deg, rgba(244, 143, 177, 0.85), rgba(233, 30, 99, 0.35));
+      animation: fallPetal linear infinite;
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0px);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.75;
+      }
+      88% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(55px);
+        opacity: 0;
+      }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slow Rotating Mandala */
+    .mandala-spin {
+      animation: slowSpin 75s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Gold Divider */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      height: 1px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.85), transparent);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F5EFE2; }
+    ::-webkit-scrollbar-thumb { background: #C59B27; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8B6508; }
+  </style>
+</head>
+<body class="royal-pattern antialiased selection:bg-gold selection:text-navy">
+
+  <!-- Container for subtle floating gold petals -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- Background Wedding Song (Local File) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="vatevari-mogra.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- 1. ANIMATED ENVELOPE / CURTAIN REVEAL ENTRANCE -->
+  <div id="entrance-overlay" role="dialog" aria-label="Open Wedding Invitation">
+    <div class="curtain-panel curtain-left flex items-center justify-end pr-6 md:pr-12">
+      <div class="opacity-15 mandala-spin pointer-events-none">
+        <svg width="260" height="260" viewBox="0 0 200 200" fill="none" stroke="#D4AF37" stroke-width="0.9">
+          <circle cx="100" cy="100" r="88" stroke-dasharray="4 4"/>
+          <circle cx="100" cy="100" r="68"/>
+          <circle cx="100" cy="100" r="46"/>
+          <path d="M100 12 L114 54 L156 44 L132 82 L176 100 L132 118 L156 156 L114 146 L100 188 L86 146 L44 156 L68 118 L24 100 L68 82 L44 44 L86 54 Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="curtain-panel curtain-right flex items-center justify-start pl-6 md:pl-12">
+      <div class="opacity-15 mandala-spin pointer-events-none" style="animation-direction: reverse;">
+        <svg width="260" height="260" viewBox="0 0 200 200" fill="none" stroke="#D4AF37" stroke-width="0.9">
+          <circle cx="100" cy="100" r="88" stroke-dasharray="4 4"/>
+          <circle cx="100" cy="100" r="68"/>
+          <circle cx="100" cy="100" r="46"/>
+          <path d="M100 12 L114 54 L156 44 L132 82 L176 100 L132 118 L156 156 L114 146 L100 188 L86 146 L44 156 L68 118 L24 100 L68 82 L44 44 L86 54 Z"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="seal-wrapper text-center px-4">
+      <p class="font-serif italic text-gold-light text-base md:text-lg tracking-[0.22em] uppercase mb-5">
+        You Are Cordially Invited
+      </p>
+      <button id="open-invite-btn" class="wax-seal w-32 h-32 md:w-36 md:h-36 rounded-full mx-auto flex flex-col items-center justify-center text-navy cursor-pointer focus:outline-none">
+        <span class="border border-navy/35 rounded-full w-[86%] h-[86%] flex flex-col items-center justify-center">
+          <span id="seal-monogram" class="font-display font-bold text-3xl md:text-4xl tracking-wider leading-none">S &amp; K</span>
+          <span class="text-[10px] font-semibold tracking-[0.25em] uppercase mt-1.5 opacity-80">Tap to Open</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-gold/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="font-display text-[#5B1926] text-lg tracking-widest uppercase">
+        <span id="nav-monogram">S &amp; K</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-xs tracking-[0.18em] uppercase text-[#5B1926]/80">
+        <a href="#hosts" class="hover:text-gold transition">Family</a>
+        <a href="#events" class="hover:text-gold transition">Events</a>
+      </nav>
+      <a href="#events" class="md:hidden px-3.5 py-1.5 rounded-full border border-gold/60 text-[#5B1926] text-xs tracking-widest uppercase">Events</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. HERO SECTION -->
+    <section id="home" class="relative min-h-[90vh] flex items-center justify-center px-4 py-16 md:py-24 overflow-hidden">
+      <!-- Couple Photo Background with Soft Cream Overlay -->
+      <div class="absolute inset-0 z-0 pointer-events-none">
+        <img
+          src="couple-photo.jpg"
+          alt="Sagar and Kiran Background"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover object-center opacity-35"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#FDFBF7]/75 via-[#FDFBF7]/55 to-[#FDFBF7]/95"></div>
+      </div>
+
+      <!-- Subtle Background Mandala -->
+      <div class="absolute inset-0 z-[1] flex items-center justify-center pointer-events-none opacity-20">
+        <svg class="w-[560px] h-[560px] md:w-[760px] md:h-[760px] mandala-spin" viewBox="0 0 200 200" fill="none" stroke="#C59B27" stroke-width="0.45">
+          <circle cx="100" cy="100" r="95" stroke-dasharray="2 3"/>
+          <circle cx="100" cy="100" r="78"/>
+          <circle cx="100" cy="100" r="60"/>
+          <path d="M100 5 L112 50 L155 32 L135 72 L185 100 L135 128 L155 168 L112 150 L100 195 L88 150 L45 168 L65 128 L15 100 L65 72 L45 32 L88 50 Z"/>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center">
+        <!-- Auspicious Ganesha Symbol & Sanskrit Blessing -->
+        <div class="mb-5">
+          <p class="font-serif text-[#8B6508] text-sm md:text-base tracking-[0.2em] mb-1">॥ श्री गणेशाय नमः ॥</p>
+          <p class="text-xs md:text-sm text-[#5B1926]/75 tracking-[0.14em] uppercase">
+            With the blessings of Lord Ganesha &amp; our beloved families
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#5B1926]/10 border border-[#5B1926]/20 text-[#5B1926] text-[11px] tracking-[0.22em] uppercase mb-7">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          The Royal Union
+        </div>
+
+        <!-- Groom & Bride Names (with top/bottom padding so 'S' is never clipped) -->
+        <h1 class="font-couple text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-normal leading-[1.35] pt-4 pb-2 px-2 tracking-normal mb-4 text-gold-foil overflow-visible">
+          <span id="hero-groom" class="inline-block pt-2">Sagar</span>
+          <span class="block text-4xl sm:text-5xl md:text-6xl my-1">&amp;</span>
+          <span id="hero-bride" class="inline-block">Kiran</span>
+        </h1>
+
+        <div class="gold-divider my-7">
+          <span class="text-gold text-sm">✦</span>
+        </div>
+
+        <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-[#3B2820]/90 max-w-xl mx-auto leading-relaxed mb-8">
+          Together with our families, we joyfully invite you to grace the auspicious wedding celebrations of our beloved son.
+        </p>
+
+        <!-- Date & Location Pill -->
+        <div class="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 px-6 py-4 rounded-2xl royal-card mb-10">
+          <div class="flex items-center gap-2.5 text-sm md:text-base text-[#5B1926] font-semibold">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span id="hero-date">February 12, 2027</span>
+          </div>
+          <span class="hidden sm:inline text-gold/50">|</span>
+          <div class="flex items-center gap-2.5 text-sm md:text-base text-[#3B2820]">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span id="hero-venue">Radhakrishna Lawns And Resort</span>
+          </div>
+        </div>
+
+        <!-- 4. LIVE COUNTDOWN TIMER -->
+        <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-lg mx-auto">
+          <div class="royal-card rounded-2xl py-4 px-2">
+            <div id="cd-days" class="font-display text-2xl sm:text-4xl font-semibold text-[#5B1926]">00</div>
+            <div class="text-[10px] sm:text-xs tracking-[0.18em] uppercase text-[#3B2820]/70 mt-1">Days</div>
+          </div>
+          <div class="royal-card rounded-2xl py-4 px-2">
+            <div id="cd-hours" class="font-display text-2xl sm:text-4xl font-semibold text-[#5B1926]">00</div>
+            <div class="text-[10px] sm:text-xs tracking-[0.18em] uppercase text-[#3B2820]/70 mt-1">Hours</div>
+          </div>
+          <div class="royal-card rounded-2xl py-4 px-2">
+            <div id="cd-minutes" class="font-display text-2xl sm:text-4xl font-semibold text-[#5B1926]">00</div>
+            <div class="text-[10px] sm:text-xs tracking-[0.18em] uppercase text-[#3B2820]/70 mt-1">Mins</div>
+          </div>
+          <div class="royal-card rounded-2xl py-4 px-2">
+            <div id="cd-seconds" class="font-display text-2xl sm:text-4xl font-semibold text-[#5B1926]">00</div>
+            <div class="text-[10px] sm:text-xs tracking-[0.18em] uppercase text-[#3B2820]/70 mt-1">Secs</div>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a href="#events" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#5B1926] to-[#7C2435] text-[#FDFBF7] font-semibold text-xs tracking-[0.2em] uppercase shadow-lg shadow-[#5B1926]/20 hover:brightness-110 transition">
+            Explore Ceremonies
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAMILY & HOSTS -->
+    <section id="hosts" class="py-16 md:py-24 px-4">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="text-center mb-12">
+          <p class="text-[#8B6508] text-xs tracking-[0.26em] uppercase mb-2">Warmest Regards</p>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-[#5B1926]">With Best Compliments From</h2>
+          <div class="gold-divider mt-4"><span class="text-gold text-xs">✦</span></div>
+        </div>
+
+        <div class="royal-card rounded-3xl p-7 sm:p-10 md:p-12 text-center relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+
+          <p class="text-xs tracking-[0.2em] uppercase text-[#8B6508] mb-2">With Blessings of Grandparents</p>
+          <p class="font-serif text-xl sm:text-2xl text-[#3B2820] mb-8">
+            Mr. Bhanudas Rothe and Mrs. Nalini Rothe
+          </p>
+
+          <!-- Bride's Family & Groom's Family Cards -->
+          <div class="grid sm:grid-cols-2 gap-6 mb-8">
+            <div class="rounded-2xl border border-gold/40 bg-[#FDFBF7]/90 p-6 text-center shadow-sm">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-[#8B6508] mb-2">Bride's Family</p>
+              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Kiran</h3>
+              <p class="text-xs text-[#3B2820]/70 mb-1">Daughter of</p>
+              <p class="font-serif text-lg sm:text-xl text-[#8B6508]">Mrs. Vidya &amp; Late Mr. Ulhas Khileshwar Patil</p>
+            </div>
+            <div class="rounded-2xl border border-gold/40 bg-[#FDFBF7]/90 p-6 text-center shadow-sm">
+              <p class="text-[11px] tracking-[0.22em] uppercase text-[#8B6508] mb-2">Groom's Family</p>
+              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Sagar</h3>
+              <p class="text-xs text-[#3B2820]/70 mb-1">Son of</p>
+              <p class="font-serif text-lg sm:text-xl text-[#8B6508]">Mrs. Kirti &amp; Mr. Anant Bhanudas Rothe</p>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-gold/25 text-center">
+            <div>
+              <p class="text-[11px] tracking-[0.22em] uppercase text-[#8B6508] mb-2">Siblings &amp; Loving Hosts</p>
+              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926]">Shivani, Pooja &amp; Eeshan</h3>
+              <p class="text-sm text-[#3B2820]/75 mt-2">Eagerly awaiting to celebrate this joyful union with you!</p>
+            </div>
+          </div>
+
+          <p class="mt-8 pt-6 border-t border-gold/25 text-xs sm:text-sm tracking-[0.12em] text-[#3B2820]/85">
+            Cordially requesting your gracious presence as <span id="hosts-groom-inline" class="text-[#5B1926] font-semibold">Sagar</span> marries <span id="hosts-bride-inline" class="text-[#5B1926] font-semibold">Kiran</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WEDDING EVENTS ITINERARY -->
+    <section id="events" class="py-16 md:py-24 px-4">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-[#8B6508] text-xs tracking-[0.26em] uppercase mb-2">Celebration Schedule</p>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-[#5B1926]">Wedding Events Itinerary</h2>
+          <div class="gold-divider mt-4"><span class="text-gold text-xs">✦</span></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Event 1: Haldi Ceremony -->
+          <article class="reveal royal-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 transition duration-300">
+            <div>
+              <div class="mb-4">
+                <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-400/50 text-amber-900 text-[11px] font-medium tracking-[0.16em] uppercase">
+                  हळदी समारंभ
+                </span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Haldi Ceremony</h3>
+              <div class="space-y-1.5 text-sm text-[#3B2820]">
+                <p>Thursday, February 11, 2027 &bull; 5:00 PM</p>
+              </div>
+            </div>
+            <img
+              src="haldi.png"
+              alt="Haldi Ceremony"
+              onerror="this.style.display='none'"
+              class="w-28 h-24 sm:w-32 sm:h-24 object-contain rounded-2xl shrink-0 mix-blend-multiply"
+            />
+          </article>
+
+          <!-- Event 2: Sangeet Evening -->
+          <article class="reveal royal-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 transition duration-300">
+            <div>
+              <div class="mb-4">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-500/40 text-emerald-900 text-[11px] font-medium tracking-[0.16em] uppercase">
+                  संगीत संध्या
+                </span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Sangeet Evening</h3>
+              <div class="space-y-1.5 text-sm text-[#3B2820]">
+                <p>Thursday, February 11, 2027 &bull; 8:00 PM Onwards</p>
+              </div>
+            </div>
+            <img
+              src="sangeet.png"
+              alt="Sangeet Evening"
+              onerror="this.style.display='none'"
+              class="w-28 h-24 sm:w-32 sm:h-24 object-contain rounded-2xl shrink-0 mix-blend-multiply"
+            />
+          </article>
+
+          <!-- Event 3: Wedding Ceremony -->
+          <article class="reveal royal-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 transition duration-300 border-gold/60">
+            <div>
+              <div class="mb-4">
+                <span class="px-3 py-1 rounded-full bg-[#D4AF37]/20 border border-[#B88A1E]/50 text-[#5B1926] text-[11px] font-medium tracking-[0.16em] uppercase">
+                  शुभ विवाह (सप्तपदी)
+                </span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Wedding Ceremony</h3>
+              <div class="space-y-1.5 text-sm text-[#3B2820]">
+                <p>Friday, February 12, 2027</p>
+              </div>
+            </div>
+            <img
+              src="wedding.png"
+              alt="Wedding Ceremony"
+              onerror="this.style.display='none'"
+              class="w-28 h-24 sm:w-32 sm:h-24 object-contain rounded-2xl shrink-0 mix-blend-multiply"
+            />
+          </article>
+
+          <!-- Event 4: Reception (Varmala) -->
+          <article class="reveal royal-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 transition duration-300">
+            <div>
+              <div class="mb-4">
+                <span class="px-3 py-1 rounded-full bg-rose-100 border border-rose-300/70 text-[#5B1926] text-[11px] font-medium tracking-[0.16em] uppercase">
+                  स्वागत समारंभ
+                </span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-[#5B1926] mb-3">Reception (Varmala)</h3>
+              <div class="space-y-1.5 text-sm text-[#3B2820]">
+                <p>Friday, February 12, 2027 &bull; 6:30 PM</p>
+              </div>
+            </div>
+            <img
+              src="reception.png"
+              alt="Reception (Varmala)"
+              onerror="this.style.display='none'"
+              class="w-28 h-24 sm:w-32 sm:h-24 object-contain rounded-2xl shrink-0 mix-blend-multiply"
+            />
+          </article>
+        </div>
+
+        <!-- Single View Map Button -->
+        <div class="mt-10 text-center reveal">
+          <button onclick="openMapModal('Radhakrishna Lawns And Resort')"
+            class="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#5B1926] to-[#7C2435] text-[#FDFBF7] font-semibold text-xs tracking-[0.2em] uppercase shadow-lg shadow-[#5B1926]/20 hover:brightness-110 transition cursor-pointer">
+            View Map
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer class="py-14 px-4 border-t border-gold/25 text-center">
+    <div class="max-w-2xl mx-auto">
+      <div class="gold-divider mb-6"><span class="text-gold text-sm">✦</span></div>
+      <p class="font-serif italic text-xl sm:text-2xl text-[#5B1926] mb-2">
+        Your presence is the greatest gift we could ask for.
+      </p>
+      <p class="text-sm text-[#3B2820]/80 mb-6">
+        With love &amp; anticipation, <span id="footer-family" class="text-[#5B1926] font-medium">The Rothe Family</span>
+      </p>
+      <p class="text-[11px] tracking-[0.22em] uppercase text-[#8B6508]/80">
+        #SagarWedsKiran
+      </p>
+    </div>
+  </footer>
+
+  <!-- 9. CUSTOMIZATION DRAWER -->
+  <div id="customize-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/65 backdrop-blur-sm" id="close-customize-backdrop"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-navy-deep border-l border-gold/30 p-6 overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-display text-2xl text-gold-light">Customize Invite</h3>
+        <button id="close-customize-btn" class="text-ivory/70 hover:text-gold text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs text-ivory/65 mb-5">Update details live on the page (saved automatically in your browser).</p>
+
+      <form id="customize-form" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold mb-1">Groom's Name</label>
+          <input id="inp-groom" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-navy border border-gold/30 text-ivory text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold mb-1">Bride's Name</label>
+          <input id="inp-bride" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-navy border border-gold/30 text-ivory text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold mb-1">Groom's Parents</label>
+          <input id="inp-parents" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-navy border border-gold/30 text-ivory text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold mb-1">Wedding Date (YYYY-MM-DD)</label>
+          <input id="inp-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-navy border border-gold/30 text-ivory text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold mb-1">Venue &amp; City</label>
+          <input id="inp-venue" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-navy border border-gold/30 text-ivory text-sm" />
+        </div>
+        <div class="pt-3 flex gap-3">
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-gold text-navy font-semibold text-xs tracking-widest uppercase cursor-pointer">
+            Save &amp; Apply
+          </button>
+          <button type="button" id="reset-customize-btn" class="px-4 py-3 rounded-xl border border-ivory/25 text-ivory/80 text-xs uppercase cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 10. SHARE & QR CODE MODAL -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" id="close-share-backdrop"></div>
+    <div class="relative z-10 royal-card rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center">
+      <button id="close-share-btn" class="absolute top-4 right-5 text-ivory/70 hover:text-gold text-2xl cursor-pointer">&times;</button>
+      <p class="text-gold text-xs tracking-[0.22em] uppercase mb-1">Invite Pass</p>
+      <h3 class="font-display text-2xl text-ivory mb-4">Share Invitation</h3>
+
+      <!-- Stylized SVG QR Pass Card -->
+      <div class="bg-ivory p-4 rounded-2xl inline-block mb-4 shadow-lg">
+        <svg width="132" height="132" viewBox="0 0 120 120" fill="#0B132B" aria-label="Invitation QR Code">
+          <rect x="6" y="6" width="32" height="32" rx="4" fill="none" stroke="#0B132B" stroke-width="5"/>
+          <rect x="14" y="14" width="16" height="16" rx="2"/>
+          <rect x="82" y="6" width="32" height="32" rx="4" fill="none" stroke="#0B132B" stroke-width="5"/>
+          <rect x="90" y="14" width="16" height="16" rx="2"/>
+          <rect x="6" y="82" width="32" height="32" rx="4" fill="none" stroke="#0B132B" stroke-width="5"/>
+          <rect x="14" y="90" width="16" height="16" rx="2"/>
+          <rect x="48" y="10" width="8" height="8"/><rect x="62" y="10" width="8" height="8"/>
+          <rect x="48" y="26" width="8" height="16"/><rect x="64" y="26" width="10" height="8"/>
+          <rect x="10" y="48" width="16" height="8"/><rect x="34" y="48" width="8" height="16"/>
+          <rect x="48" y="48" width="24" height="24" rx="4" fill="#D4AF37"/>
+          <text x="60" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#0B132B">SK</text>
+          <rect x="82" y="48" width="10" height="16"/><rect x="100" y="48" width="12" height="8"/>
+          <rect x="48" y="82" width="16" height="8"/><rect x="70" y="82" width="16" height="8"/>
+          <rect x="94" y="76" width="16" height="16"/><rect x="52" y="98" width="18" height="12"/>
+          <rect x="82" y="98" width="28" height="12"/>
+        </svg>
+      </div>
+
+      <p class="text-xs text-ivory/75 mb-5">Share this royal invitation link with family &amp; friends.</p>
+
+      <div class="space-y-2.5">
+        <button id="copy-link-btn" class="w-full py-3 rounded-xl bg-gold text-navy font-semibold text-xs tracking-widest uppercase cursor-pointer">
+          Copy Invite Link
+        </button>
+        <a id="whatsapp-share-link" target="_blank" rel="noopener"
+          class="block w-full py-3 rounded-xl bg-emerald-royal hover:bg-emerald-soft text-ivory font-semibold text-xs tracking-widest uppercase transition">
+          Share on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-md" id="close-lightbox-backdrop"></div>
+    <div class="relative z-10 max-w-md w-full rounded-3xl overflow-hidden border border-gold/40 shadow-2xl">
+      <div id="lightbox-canvas" class="h-80 sm:h-96 flex flex-col justify-end p-6 relative">
+        <button id="close-lightbox-btn" class="absolute top-4 right-5 text-ivory text-3xl leading-none cursor-pointer">&times;</button>
+        <h3 id="lightbox-title" class="font-display text-3xl text-gold-light">Title</h3>
+        <p id="lightbox-sub" class="text-xs tracking-[0.2em] uppercase text-ivory/80 mt-1">Subtitle</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP MODAL -->
+  <div id="map-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" id="close-map-backdrop"></div>
+    <div class="relative z-10 royal-card rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center">
+      <button id="close-map-btn" class="absolute top-4 right-5 text-[#5B1926]/70 hover:text-[#8B6508] text-2xl cursor-pointer">&times;</button>
+      <p class="text-[#8B6508] text-xs tracking-[0.22em] uppercase mb-1">Venue Location</p>
+      <h3 id="map-modal-title" class="font-display text-2xl text-[#5B1926] mb-2">Venue</h3>
+      <p id="map-modal-venue" class="text-sm text-[#3B2820]/80 mb-6"></p>
+      <a id="map-external-link" target="_blank" rel="noopener"
+        class="block w-full py-3 rounded-xl bg-gradient-to-r from-[#5B1926] to-[#7C2435] text-[#FDFBF7] font-semibold text-xs tracking-widest uppercase hover:brightness-110 transition">
+        Open in Google Maps
+      </a>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[120] px-5 py-2.5 rounded-full bg-gold text-navy font-semibold text-xs tracking-wider shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    // ---------- DEFAULT DATA & STATE ----------
+    const DEFAULT_DATA = {
+      groom: 'Sagar',
+      bride: 'Kiran',
+      parents: 'Mr. Anant & Mrs. Kirti Rothe',
+      date: '2027-02-12',
+      venue: 'Radhakrishna Lawns And Resort',
+    };
+
+    const STORAGE_KEY = 'royal_groom_invite_v2';
+    const WISHES_KEY = 'royal_groom_wishes_v1';
+
+    let inviteData = { ...DEFAULT_DATA };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) inviteData = { ...DEFAULT_DATA, ...saved };
+    } catch (e) {}
+
+    // ---------- HELPERS ----------
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2800);
+    }
+
+    function getMonogram(groom, bride) {
+      const g = (groom || 'A').trim().charAt(0).toUpperCase();
+      const b = (bride || 'P').trim().charAt(0).toUpperCase();
+      return `${g} & ${b}`;
+    }
+
+    function formatDisplayDate(isoDate) {
+      const d = new Date(isoDate + 'T12:00:00');
+      if (isNaN(d.getTime())) return isoDate;
+      return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    function applyInviteData() {
+      const monogram = getMonogram(inviteData.groom, inviteData.bride);
+      document.getElementById('seal-monogram').textContent = monogram;
+      document.getElementById('nav-monogram').textContent = monogram;
+      document.getElementById('hero-groom').textContent = inviteData.groom;
+      document.getElementById('hero-bride').textContent = inviteData.bride;
+      document.getElementById('hero-date').textContent = formatDisplayDate(inviteData.date);
+      document.getElementById('hero-venue').textContent = inviteData.venue;
+      const hostsParentsEl = document.getElementById('hosts-parents');
+      if (hostsParentsEl) hostsParentsEl.textContent = inviteData.parents;
+      document.getElementById('hosts-groom-inline').textContent = inviteData.groom.split(' ')[0];
+      document.getElementById('hosts-bride-inline').textContent = inviteData.bride.split(' ')[0];
+
+      document.querySelectorAll('.event-venue-name').forEach(el => {
+        el.textContent = inviteData.venue;
+      });
+    }
+
+    // ---------- 1. FLOATING MULTICOLOR PETALS ----------
+    function spawnPetals() {
+      const container = document.getElementById('petals-container');
+      const petalColors = [
+        'linear-gradient(135deg, rgba(244, 143, 177, 0.9), rgba(233, 30, 99, 0.4))',   // Pink / Rose
+        'linear-gradient(135deg, rgba(255, 213, 79, 0.9), rgba(255, 160, 0, 0.4))',    // Marigold Gold
+        'linear-gradient(135deg, rgba(255, 171, 145, 0.9), rgba(255, 112, 67, 0.4))',  // Peach / Coral
+        'linear-gradient(135deg, rgba(206, 147, 216, 0.85), rgba(156, 39, 176, 0.35))',// Lavender
+        'linear-gradient(135deg, rgba(248, 187, 208, 0.9), rgba(216, 27, 96, 0.35))',  // Blush Pink
+        'linear-gradient(135deg, rgba(255, 238, 88, 0.85), rgba(251, 192, 45, 0.4))',  // Sunny Yellow
+      ];
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = 7 + Math.random() * 11;
+        p.style.width = `${size}px`;
+        p.style.height = `${size * 0.72}px`;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.background = petalColors[i % petalColors.length];
+        p.style.animationDuration = `${7 + Math.random() * 10}s`;
+        p.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(p);
+      }
+    }
+
+    // ---------- 2. SYNTHESIZED AMBIENT MUSIC (WEB AUDIO API) ----------
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+
+    function playSoftChord() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      // Soft royal pentatonic notes (Raag-inspired)
+      const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
+      const freqs = [
+        scale[Math.floor(Math.random() * 3)],
+        scale[2 + Math.floor(Math.random() * 3)],
+      ];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.028, now + 0.6);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 3.4);
+      });
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      const bgAudio = document.getElementById('bg-music');
+      if (bgAudio) {
+        bgAudio.volume = 0.6;
+        const playPromise = bgAudio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              isPlaying = true;
+            })
+            .catch(() => {
+              // Fallback to synthesized ambient chords if local MP3 cannot be loaded
+              try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                playSoftChord();
+                musicInterval = setInterval(playSoftChord, 2600);
+                isPlaying = true;
+              } catch (e) {}
+            });
+          return;
+        }
+      }
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playSoftChord();
+        musicInterval = setInterval(playSoftChord, 2600);
+        isPlaying = true;
+      } catch (e) {
+        // Audio unavailable
+      }
+    }
+
+    // ---------- ENTRANCE CURTAIN REVEAL ----------
+    document.getElementById('open-invite-btn').addEventListener('click', () => {
+      const overlay = document.getElementById('entrance-overlay');
+      overlay.classList.add('opened');
+      spawnPetals();
+      startMusic();
+      setTimeout(() => overlay.classList.add('hidden-final'), 1250);
+    });
+
+    // ---------- 4. LIVE COUNTDOWN TIMER ----------
+    function updateCountdown() {
+      const target = new Date(inviteData.date + 'T16:30:00').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(secs).padStart(2, '0');
+    }
+
+    // ---------- 7. CALENDAR (.ICS) DOWNLOAD ----------
+    function downloadICS(title, startISO, endISO, description) {
+      const fmt = s => s.replace(/[-:]/g, '') + '00Z';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Royal Wedding Invite//EN',
+        'BEGIN:VEVENT',
+        `SUMMARY:${title}`,
+        `DTSTART:${fmt(startISO)}`,
+        `DTEND:${fmt(endISO)}`,
+        `LOCATION:${inviteData.venue}`,
+        `DESCRIPTION:${description}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Calendar invite (.ics) downloaded!');
+    }
+
+    // ---------- 9. CUSTOMIZATION DRAWER ----------
+    const customizeDrawer = document.getElementById('customize-drawer');
+    const closeCustomize = () => customizeDrawer.classList.add('hidden');
+    document.getElementById('close-customize-btn').addEventListener('click', closeCustomize);
+    document.getElementById('close-customize-backdrop').addEventListener('click', closeCustomize);
+
+    document.getElementById('customize-form').addEventListener('submit', e => {
+      e.preventDefault();
+      inviteData = {
+        groom: document.getElementById('inp-groom').value.trim() || DEFAULT_DATA.groom,
+        bride: document.getElementById('inp-bride').value.trim() || DEFAULT_DATA.bride,
+        parents: document.getElementById('inp-parents').value.trim() || DEFAULT_DATA.parents,
+        date: document.getElementById('inp-date').value || DEFAULT_DATA.date,
+        venue: document.getElementById('inp-venue').value.trim() || DEFAULT_DATA.venue,
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(inviteData)); } catch (err) {}
+      applyInviteData();
+      updateCountdown();
+      closeCustomize();
+      showToast('Invitation updated live!');
+    });
+
+    document.getElementById('reset-customize-btn').addEventListener('click', () => {
+      inviteData = { ...DEFAULT_DATA };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+      applyInviteData();
+      updateCountdown();
+      closeCustomize();
+      showToast('Reset to default royal details');
+    });
+
+    // ---------- 10. SHARE MODAL ----------
+    const shareModal = document.getElementById('share-modal');
+    const closeShare = () => shareModal.classList.add('hidden');
+    document.getElementById('close-share-btn').addEventListener('click', closeShare);
+    document.getElementById('close-share-backdrop').addEventListener('click', closeShare);
+
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      const temp = document.createElement('input');
+      temp.value = window.location.href;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Invitation link copied!');
+    });
+
+    // ---------- MAP MODAL ----------
+    const mapModal = document.getElementById('map-modal');
+    window.openMapModal = (area) => {
+      document.getElementById('map-modal-title').textContent = area;
+      document.getElementById('map-modal-venue').textContent = inviteData.venue;
+      const q = encodeURIComponent(`${area}, ${inviteData.venue}`);
+      document.getElementById('map-external-link').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+      mapModal.classList.remove('hidden');
+    };
+    const closeMap = () => mapModal.classList.add('hidden');
+    document.getElementById('close-map-btn').addEventListener('click', closeMap);
+    document.getElementById('close-map-backdrop').addEventListener('click', closeMap);
+
+    // ---------- SCROLL REVEAL ----------
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ---------- INIT ----------
+    applyInviteData();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
