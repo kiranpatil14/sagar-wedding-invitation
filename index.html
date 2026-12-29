@@ -1054,6 +1054,30 @@
     window.scrollTo(0, 0);
     window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
 
+    // Pause background music when switching browser tabs / minimizing, resume on return
+    let pausedByVisibility = false;
+    document.addEventListener('visibilitychange', () => {
+      const bgAudio = document.getElementById('bg-music');
+      if (document.hidden) {
+        if (bgAudio && !bgAudio.paused) {
+          bgAudio.pause();
+          pausedByVisibility = true;
+        }
+        if (audioCtx && audioCtx.state === 'running') {
+          audioCtx.suspend();
+          pausedByVisibility = true;
+        }
+      } else if (pausedByVisibility) {
+        pausedByVisibility = false;
+        if (bgAudio && bgAudio.currentTime > 0) {
+          bgAudio.play().catch(() => {});
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+    });
+
     applyInviteData();
     updateCountdown();
     setInterval(updateCountdown, 1000);
