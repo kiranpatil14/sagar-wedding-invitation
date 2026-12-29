@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Royal Union | Sagar & Kiran</title>
+  <title>A Legacy of Love | Sagar & Kiran</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -321,6 +321,7 @@
       <div class="relative z-10 max-w-3xl mx-auto text-center">
         <!-- Auspicious Ganesha Symbol & Sanskrit Blessing -->
         <div class="mb-5">
+          <div class="text-3xl md:text-4xl mb-1 text-[#8B6508]" aria-label="Lord Ganesha">ॐ</div>
           <p class="font-serif text-[#8B6508] text-sm md:text-base tracking-[0.2em] mb-1">॥ श्री गणेशाय नमः ॥</p>
           <p class="text-xs md:text-sm text-[#5B1926]/75 tracking-[0.14em] uppercase">
             With the blessings of Lord Ganesha &amp; our beloved families
@@ -329,7 +330,7 @@
 
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#5B1926]/10 border border-[#5B1926]/20 text-[#5B1926] text-[11px] tracking-[0.22em] uppercase mb-7">
           <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-          The Royal Union
+          A Legacy of Love
         </div>
 
         <!-- Groom & Bride Names (with top/bottom padding so 'S' is never clipped) -->
@@ -506,7 +507,7 @@
             <div class="min-w-0 flex-1">
               <div class="mb-3 sm:mb-4">
                 <span class="px-3 py-1 rounded-full bg-[#D4AF37]/20 border border-[#B88A1E]/50 text-[#5B1926] text-[11px] font-medium tracking-[0.16em] uppercase">
-                  शुभ विवाह (सप्तपदी)
+                  सप्तपदी
                 </span>
               </div>
               <h3 class="font-display text-xl sm:text-3xl text-[#5B1926] mb-2 sm:mb-3">Wedding Ceremony</h3>
@@ -527,7 +528,7 @@
             <div class="min-w-0 flex-1">
               <div class="mb-3 sm:mb-4">
                 <span class="px-3 py-1 rounded-full bg-rose-100 border border-rose-300/70 text-[#5B1926] text-[11px] font-medium tracking-[0.16em] uppercase">
-                  स्वागत समारंभ
+                  शुभ विवाह
                 </span>
               </div>
               <h3 class="font-display text-xl sm:text-3xl text-[#5B1926] mb-2 sm:mb-3">Varmala</h3>
@@ -1047,6 +1048,12 @@
     }
 
     // ---------- INIT ----------
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+
     applyInviteData();
     updateCountdown();
     setInterval(updateCountdown, 1000);
